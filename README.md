@@ -2,7 +2,7 @@
 
 Informatikstudent (B.Sc. Medieninformatik, Berliner Hochschule für Technik, Abschluss voraussichtlich Anfang 2027) mit Schwerpunkt auf Webentwicklung, Visualisierung und Datenanalyse. Hier sammle ich ausgewählte Studienprojekte.
 
-**Technologien:** JavaScript, TypeScript, Java, Python, SQL, HTML/CSS (SCSS), WebGL, Git, Linux, Windows
+**Technologien:** JavaScript, TypeScript, Java, Python, SQL, HTML/CSS, Git, Linux, Windows
 
 ---
 
