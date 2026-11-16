@@ -1,0 +1,14 @@
+body {
+    font-family: Georgia, serif;
+    max-width: 640px;
+    margin: 40px auto;
+    color: #2b2b2b;
+}
+
+h1 {
+    color: #b5452b;
+}
+
+a {
+    color: #2b6cb0;
+}
