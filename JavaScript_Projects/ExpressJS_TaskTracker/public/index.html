@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasks</title>
+</head>
+<body>
+    <h1>Tasks</h1>
+    <ul id="list"></ul>
+    <form id="add">
+        <input name="title" placeholder="New task" required>
+        <button>Add</button>
+    </form>
+    <p id="message"></p>
+    <script>
+        const list = document.querySelector('#list');
+        const form = document.querySelector('#add');
+        const message = document.querySelector('#message');
+
+        async function load() {
+            const response = await fetch('/api/tasks?limit=50');
+            const page = await response.json();
+            list.replaceChildren(...page.items.map((task) => {
+                const item = document.createElement('li');
+                item.textContent = (task.done ? '[x] ' : '[ ] ') + task.title;
+                return item;
+            }));
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const title = form.elements.title.value;
+            const response = await fetch('/api/tasks', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title }),
+            });
+            if (response.ok) {
+                form.reset();
+                message.textContent = '';
+                load();
+            } else {
+                message.textContent = (await response.json()).error.message;
+            }
+        });
+
+        load();
+    </script>
+</body>
+</html>

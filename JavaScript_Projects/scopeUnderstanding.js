@@ -1,3 +1,8 @@
+/**
+ * Coding Project ausgeführt durch die Lernplattform Coddy
+ *
+ */
+
 export class BankAccount {
     
   #balance;
